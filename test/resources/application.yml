@@ -1,0 +1,26 @@
+# Test profile: Overrides main application.yml for unit/integration tests
+# Uses H2 in-memory database with Hibernate schema creation (no Flyway).
+# This avoids PostgreSQL-specific PL/pgSQL triggers in V2 migration
+# that H2 cannot parse. Service-layer tests cover the same authorization
+# logic that the triggers would enforce in production.
+
+spring:
+  datasource:
+    url: jdbc:h2:mem:offertrustdb;DB_CLOSE_DELAY=-1;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      # Let Hibernate create the schema directly from JPA entities.
+      # 'create-drop' means: create tables on startup, drop them on shutdown.
+      ddl-auto: create-drop
+    show-sql: false
+  flyway:
+    # Flyway is disabled in tests because V2 triggers use PostgreSQL PL/pgSQL
+    # syntax that H2 cannot execute. The service layer enforces the same rules.
+    enabled: false
+
+vaadin:
+  launch-browser: false
