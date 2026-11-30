@@ -8,6 +8,7 @@ import com.offertrust.domain.CandidateOfferSubmission;
 import com.offertrust.domain.User;
 import com.offertrust.repository.CandidateOfferSubmissionRepository;
 import com.offertrust.security.AuthenticatedUser;
+import com.offertrust.util.GroqExplanationService;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.datepicker.DatePicker;
@@ -47,6 +48,7 @@ public class CandidateDashboardView extends VerticalLayout {
     private final AuthenticatedUser authenticatedUser;
     private final CandidateOfferSubmissionRepository submissionRepository;
     private final RuleBasedOfferRiskAnalysisService riskAnalysisService;
+    private final GroqExplanationService groqExplanationService;
 
     private final Grid<CandidateOfferSubmission> historyGrid = new Grid<>(CandidateOfferSubmission.class, false);
     private final VerticalLayout riskResultContainer = new VerticalLayout();
@@ -54,11 +56,13 @@ public class CandidateDashboardView extends VerticalLayout {
     public CandidateDashboardView(
             AuthenticatedUser authenticatedUser,
             CandidateOfferSubmissionRepository submissionRepository,
-            RuleBasedOfferRiskAnalysisService riskAnalysisService
+            RuleBasedOfferRiskAnalysisService riskAnalysisService,
+            GroqExplanationService groqExplanationService
     ) {
         this.authenticatedUser = authenticatedUser;
         this.submissionRepository = submissionRepository;
         this.riskAnalysisService = riskAnalysisService;
+        this.groqExplanationService = groqExplanationService;
 
         setSizeFull();
         setSpacing(true);
@@ -230,7 +234,27 @@ public class CandidateDashboardView extends VerticalLayout {
         recLabel.getStyle().set("font-weight", "bold");
         Paragraph recommendation = new Paragraph(recLabel, new Span(result.recommendation()));
 
-        riskResultContainer.add(new HorizontalLayout(title, riskBadge), explanation, recommendation);
+        // AI-Powered Explanation & Verification Guidance (via Groq with safe fallback)
+        String aiExplanationText = groqExplanationService.explain(result);
+        VerticalLayout aiContainer = new VerticalLayout();
+        aiContainer.setWidthFull();
+        aiContainer.getStyle()
+                .set("background", "var(--lumo-base-color)")
+                .set("border-left", "4px solid var(--lumo-primary-color)")
+                .set("border-radius", "var(--lumo-border-radius-s)")
+                .set("padding", "var(--lumo-space-s) var(--lumo-space-m)")
+                .set("margin-top", "var(--lumo-space-s)");
+
+        Span aiHeader = new Span("🤖 AI Analysis & Verification Guidance");
+        aiHeader.getStyle()
+                .set("font-weight", "bold")
+                .set("color", "var(--lumo-primary-text-color)");
+
+        Paragraph aiContent = new Paragraph(aiExplanationText);
+        aiContent.getStyle().set("white-space", "pre-line");
+        aiContainer.add(aiHeader, aiContent);
+
+        riskResultContainer.add(new HorizontalLayout(title, riskBadge), explanation, recommendation, aiContainer);
 
         if (!result.suspiciousIndicators().isEmpty()) {
             H4 indHeader = new H4("Suspicious Indicators Detected (" + result.suspiciousIndicators().size() + "):");

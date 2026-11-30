@@ -54,15 +54,13 @@ public class RegisterView extends VerticalLayout {
         passwordField.setRequiredIndicatorVisible(true);
         passwordField.setMinLength(8);
         passwordField.setHelperText("Minimum 8 characters");
+		PasswordField confirmPasswordField = new PasswordField("Confirm Password");
+confirmPasswordField.setWidthFull();
+confirmPasswordField.setRequiredIndicatorVisible(true);
 
-        PasswordField confirmPasswordField = new PasswordField("Confirm Password");
-        confirmPasswordField.setWidthFull();
-        confirmPasswordField.setRequiredIndicatorVisible(true);
-
-        TextField fullNameField = new TextField("Full Name");
-        fullNameField.setWidthFull();
-        fullNameField.setRequiredIndicatorVisible(true);
-
+TextField fullNameField = new TextField("Full Name");
+fullNameField.setWidthFull();
+fullNameField.setRequiredIndicatorVisible(true);
         TextField invitationCodeField = new TextField("Invitation Code (Optional)");
         invitationCodeField.setWidthFull();
         invitationCodeField.setPlaceholder("e.g. INV-12345678");
@@ -71,7 +69,11 @@ public class RegisterView extends VerticalLayout {
         Button registerButton = new Button("Register");
         registerButton.setWidthFull();
         registerButton.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
+
         registerButton.addClickListener(event -> {
+    System.out.println("REGISTER BUTTON EVENT RECEIVED");
+    Notification.show("Register button clicked!");
+	
             // Client-side checks
             if (emailField.isEmpty() || passwordField.isEmpty() || fullNameField.isEmpty()) {
                 Notification.show("Please fill in all required fields.", 3000, Notification.Position.MIDDLE)
@@ -123,3 +125,4 @@ public class RegisterView extends VerticalLayout {
         add(title, subtitle, emailField, passwordField, confirmPasswordField, fullNameField, invitationCodeField, registerButton, loginLink);
     }
 }
+

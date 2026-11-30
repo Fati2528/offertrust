@@ -51,7 +51,7 @@ public class LoginView extends VerticalLayout implements BeforeEnterObserver {
         loginForm.setAction("login");
 
         // Link to registration page
-        Anchor registerLink = new Anchor("register", "Don't have an account? Register here");
+        Anchor registerLink = new Anchor("/register", "Don't have an account? Register here");
 
         add(loginForm, registerLink);
     }

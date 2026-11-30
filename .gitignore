@@ -41,3 +41,6 @@ frontend/generated/
 .env
 uploads/
 *.log
+ 
+src/main/frontend/generated/
+frontend/generated/
