@@ -1,102 +1,94 @@
-OfferTrust — Recruitment Offer Verification Platform
+OfferTrust — AI-Powered Job Offer Verification Platform
 
-About the Project
+OfferTrust is a web-based platform designed to help candidates evaluate job offers and identify potentially suspicious or misleading employment opportunities.
 
-OfferTrust is a Java-based recruitment offer verification platform designed to help candidates identify potentially fraudulent job offers.
-
-The application uses rule-based risk analysis to examine offer details, detect suspicious indicators, and provide a risk score with recommendations.
+The project combines job-offer verification, user authentication, and AI-powered explanations to support more informed career decisions.
 
 Key Features
 
-- Secure Authentication: User registration and login with password encryption.
-- Role-Based Access: Separate access for Candidates, HR, Company Admins, and Admins.
-- Offer Submission: Candidates can enter job offer details.
-- Risk Analysis: Detects suspicious recruiter emails, upfront payment demands, unrealistic salaries, and urgency tactics.
-- Risk Classification: Categorizes offers as LOW, MEDIUM, or HIGH risk.
-- Offer History: Stores submitted offers for candidates to review.
-- Verification Services: Backend support for offer verification and review records.
+- User Authentication: Registration and login functionality using Spring Security.
+- Role-Based Access: Separate access for Candidates, HR, and Company Administrators.
+- Job Offer Verification: Designed to help users assess the credibility of employment offers.
+- AI Integration: Uses the Groq API to generate AI-powered explanations and insights related to job offers.
+- Candidate Dashboard: Provides candidates with access to relevant platform features.
+- Database Integration: Uses Spring Data JPA and H2 database for data persistence during development.
+
+AI Integration
+
+OfferTrust integrates the Groq API to bring AI-powered explanations into the platform.
+
+The AI integration is intended to:
+
+- Generate understandable explanations.
+- Help users interpret job and offer-related information.
+- Make technical information easier for candidates to understand.
+
+AI-generated responses should be treated as guidance, not as a guarantee that a job offer is genuine.
 
 Technology Stack
 
-- Language: Java
-- Backend: Spring Boot
-- Frontend: Vaadin Flow
-- Database: PostgreSQL / H2 for development and testing
-- Security: Spring Security, BCrypt
-- Build Tool: Maven
-- Deployment Target: Render
+Technology| Purpose
+Java 21| Backend development
+Spring Boot 3.4.3| Application framework
+Vaadin 24.6.5| User interface
+Spring Security| Authentication and authorization
+Spring Data JPA| Database operations
+H2 Database| Development database
+Groq API| AI-powered explanations
+Maven| Build and dependency management
 
-How Risk Analysis Works
+Project Structure
 
-OfferTrust uses a deterministic, rule-based analysis system.
+OfferTrust/
+├── src/
+│   ├── main/
+│   │   ├── java/
+│   │   └── resources/
+│   └── test/
+├── pom.xml
+└── README.md
 
-It checks:
-
-1. Recruiter email domain.
-2. Requests for upfront payments or fees.
-3. Unusually high compensation.
-4. Urgent or pressuring language.
-5. Missing offer information.
-6. Recruiter and company domain mismatches.
-
-The system generates a risk score between 0 and 100.
-
-Risk Score| Risk Level
-0–29| LOW
-30–69| MEDIUM
-70–100| HIGH
-
-Note: Risk analysis is an advisory tool. It does not guarantee that an offer is genuine or fraudulent. Final verification requires human review.
-
-Run Locally
+Getting Started
 
 Prerequisites
 
-- Java 21 or compatible JDK
-- Maven 3.9+
-- PostgreSQL (if using PostgreSQL configuration)
+- Java 21 or compatible configured JDK
+- Maven
+- Groq API key for AI functionality
 
-Steps
+Run Locally
 
 1. Clone the repository:
-   
-   git clone YOUR_GITHUB_REPOSITORY_URL
 
-2. Open the project directory:
-   
-   cd offertrust
+git clone https://github.com/Fati2528/OfferTrust.git
 
-3. Run the application:
-   
-   mvn spring-boot:run
+2. Navigate into the project:
 
-4. Open your browser:
-   
-   "http://localhost:8080"
+cd OfferTrust
 
-Testing
+3. Configure your Groq API key as an environment variable:
 
-Run the automated test suite:
+GROQ_API_KEY=your_api_key
 
-mvn clean test
+Do not commit API keys or other secrets to GitHub.
 
-The latest reported test run passed 44 tests covering application startup, domain services, authentication, and rule-based risk analysis.
+4. Run the application:
 
-Project Status
+mvn spring-boot:run
 
-The candidate offer submission and rule-based analysis workflow has been implemented.
+5. Open:
+
+http://localhost:8080
 
 Future Improvements
 
-- Complete HR review dashboard.
-- Add interactive Admin management features.
-- Improve organization verification workflows.
-- Complete cloud deployment and production database configuration.
+- Complete registration and account-management flow.
+- Improve accessibility and keyboard navigation.
+- Strengthen security testing and authorization checks.
+- Optimize database queries and application performance.
+- Expand AI-powered job-offer analysis.
+- Add comprehensive automated tests.
 
-Author
+Project Status
 
-Zara
-
-Disclaimer
-
-OfferTrust is an educational software project developed to demonstrate recruitment offer verification, application security, and rule-based fraud risk detection. It is not a substitute for official background checks or professional verification.
+OfferTrust is an academic software development project under active improvement. Some features and user flows still require further testing and refinement.
